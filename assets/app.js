@@ -7,7 +7,7 @@
  */
 
 const GAS_CHAT_WEBHOOK_URL =
-  'https://script.google.com/macros/s/AKfycbyY0YGcRD-PqxtMrC7-RAWskRzzfzEbxfJ_5lmZRAn7GzL9ReVYNweHRlkZUuFU6iRM/exec';
+  'https://script.google.com/macros/s/AKfycbyxq3kx26VBWjXmBlTT_THisRs8AwNS3rAI66L63bDxQOrEVfmOVxRatjGko7l9HN8k/exec';
 
 const POS_PUBLIC_STOK_URL =
   GAS_CHAT_WEBHOOK_URL + '?action=public_stok';
