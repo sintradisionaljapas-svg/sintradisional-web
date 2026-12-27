@@ -1,7 +1,7 @@
 :root {
   --green-dark: #14532d;
   --green-main: #166534;
-  --green-bright: #16a34a;
+  --green-bright: #15803d;
   --green-light: #dcfce7;
   --green-soft: #f0fdf4;
   --gold: #ca8a04;
@@ -33,7 +33,7 @@ body {
   color: var(--text);
   line-height: 1.55;
   font-size: 16px;
-  padding-bottom: 92px;
+  padding-bottom: 112px;
 }
 
 .container {
@@ -85,7 +85,7 @@ body {
 
 .hero-top-badge-wrap {
   position: absolute;
-  top: 14px;
+  top: 12px;
   left: 0;
   right: 0;
   z-index: 2;
@@ -94,26 +94,45 @@ body {
 }
 
 .hero-top-pill {
-  display: inline-block;
-  background: rgba(20, 83, 45, 0.92);
-  color: #fef08a;
-  border: 1px solid rgba(250, 204, 21, 0.65);
-  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #14532d;
+  color: #ffffff;
+  border: 2px solid #facc15;
+  padding: 7px 15px;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
+  line-height: 1.3;
   letter-spacing: 0.01em;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32), 0 0 0 3px rgba(250, 204, 21, 0.22);
   text-align: center;
+  text-decoration: none;
+  max-width: calc(100% - 8px);
+}
+
+.hero-top-pill strong {
+  color: #fef08a;
+  font-weight: 900;
+}
+
+.hero-top-pill:hover {
+  background: #166534;
+}
+
+.hero-pill-fire {
+  flex-shrink: 0;
+  font-size: 1rem;
 }
 
 .store-card {
   position: relative;
   z-index: 10;
-  margin-top: -58px;
+  margin-top: -54px;
   background: var(--card);
   border-radius: 18px;
-  padding: 18px;
+  padding: 16px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-md);
 }
@@ -178,10 +197,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  min-height: 40px;
   background: #ffffff;
   color: #581c87;
   border: 1.5px solid #d8b4fe;
-  padding: 2px 10px 2px 6px;
+  padding: 4px 11px 4px 7px;
   border-radius: 99px;
   font-size: 0.78rem;
   font-weight: 800;
@@ -237,8 +257,8 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
-  font-size: 0.92rem;
+  gap: 8px 10px;
+  font-size: 0.9rem;
 }
 
 .store-meta-link {
@@ -247,6 +267,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 40px;
   background: var(--green-soft);
   border: 1px solid #bbf7d0;
   padding: 5px 10px;
@@ -257,10 +278,28 @@ body {
   background: var(--green-light);
 }
 
+.store-meta-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  background: #fef9c3;
+  color: #713f12;
+  border: 1.5px solid #eab308;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.store-meta-jump:hover {
+  background: #fef08a;
+}
+
 .map-chip {
   background: var(--green-dark);
   color: #fff;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 6px;
@@ -272,8 +311,8 @@ body {
 }
 
 .store-channels {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px dashed var(--border);
 }
 
@@ -308,7 +347,7 @@ body {
   background: linear-gradient(135deg, #15803d 0%, #14532d 100%);
   color: #fff;
   border: 2px solid #16a34a;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.22);
 }
 
 .wa-manager {
@@ -387,7 +426,9 @@ body {
 .btn-ojol {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-height: 44px;
   padding: 8px 13px;
   border-radius: 8px;
   font-weight: 800;
@@ -402,19 +443,73 @@ body {
 }
 
 .btn-gofood { background: #dc2626; }
-.btn-grab { background: #00b14f; }
-.btn-shopee { background: #ee4d2d; }
+.btn-grab { background: #047857; }
+.btn-shopee { background: #c2410c; }
 
 /* ==========================================================================
-   2. STRIP KARTU VOUCHER DISKON GESER HORIZONTAL
+   2. BANNER PROMO DINAMIS & STRIP KARTU VOUCHER DISKON
    ========================================================================== */
+.live-promo-banner {
+  background: linear-gradient(135deg, #991b1b 0%, #b45309 100%);
+  color: #ffffff;
+  border: 2px solid #facc15;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  box-shadow: 0 6px 18px rgba(153, 27, 27, 0.2);
+}
+
+.live-promo-banner.is-ojol {
+  background: linear-gradient(135deg, #78350f 0%, #a16207 100%);
+  border-color: #fde047;
+}
+
+.live-promo-banner.is-countdown {
+  background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+  border-color: #facc15;
+}
+
+.live-promo-banner[hidden] {
+  display: none !important;
+}
+
+.live-promo-banner strong {
+  color: #fef08a;
+  font-size: 0.96rem;
+}
+
+.live-promo-banner span {
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.live-promo-cta {
+  background: #fef08a;
+  color: #1c1917;
+  font-weight: 900;
+  font-size: 0.84rem;
+  padding: 7px 13px;
+  border-radius: 99px;
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
 .promo-section {
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1.5px solid #fde047;
+  border-top: 4px solid var(--gold);
   border-radius: 16px;
   padding: 16px;
   margin-bottom: 18px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 6px 20px rgba(202, 138, 4, 0.12);
 }
 
 .section-title-row {
@@ -423,7 +518,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .section-heading {
@@ -453,11 +548,35 @@ body {
   border: 1px solid var(--gold);
 }
 
+.voucher-scroll-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #854d0e;
+  margin-bottom: 8px;
+}
+
+.voucher-swipe-label {
+  background: #fef9c3;
+  border: 1px solid #facc15;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+@media (min-width: 769px) {
+  .voucher-scroll-hint,
+  .voucher-dots {
+    display: none;
+  }
+}
+
 .voucher-strip {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   overflow-x: auto;
-  padding-bottom: 8px;
+  padding-bottom: 6px;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
 }
@@ -472,7 +591,7 @@ body {
 }
 
 .voucher-card {
-  flex: 0 0 255px;
+  flex: 0 0 min(240px, 78vw);
   scroll-snap-align: start;
   display: flex;
   align-items: stretch;
@@ -480,7 +599,7 @@ body {
   border: 1.5px solid #15803d;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(20, 83, 45, 0.07);
+  box-shadow: 0 2px 6px rgba(20, 83, 45, 0.08);
 }
 
 .voucher-card.voucher-featured {
@@ -491,6 +610,16 @@ body {
 .voucher-card.voucher-happy {
   border-color: #14532d;
   background: linear-gradient(135deg, #dcfce7 0%, #fefce8 100%);
+}
+
+.voucher-card.voucher-happy.is-live-hh {
+  border: 2.5px solid #b91c1c;
+  background: linear-gradient(135deg, #fef2f2 0%, #fef9c3 100%);
+  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.22);
+}
+
+.voucher-card.voucher-happy.is-live-hh .voucher-left {
+  background: #991b1b;
 }
 
 .voucher-card.voucher-ongkir {
@@ -505,7 +634,7 @@ body {
 @media (min-width: 769px) {
   .voucher-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     overflow-x: visible;
     padding-bottom: 0;
   }
@@ -516,10 +645,31 @@ body {
   }
 }
 
+.voucher-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.vdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d6d3d1;
+  transition: background-color 0.15s ease, width 0.15s ease;
+}
+
+.vdot.active {
+  background: var(--green-dark);
+  width: 18px;
+  border-radius: 99px;
+}
+
 .voucher-left {
   background: var(--green-dark);
   color: #fff;
-  padding: 10px 12px;
+  padding: 10px 10px;
   min-width: 96px;
   display: flex;
   flex-direction: column;
@@ -534,21 +684,21 @@ body {
 }
 
 .voucher-tag {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 800;
   color: #fef08a;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   margin-bottom: 2px;
 }
 
 .voucher-pct {
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 900;
   line-height: 1.15;
 }
 
 .voucher-right {
-  padding: 10px 12px;
+  padding: 10px 11px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -562,14 +712,14 @@ body {
 }
 
 .voucher-right p {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--muted);
   line-height: 1.35;
 }
 
-.promo-terms {
-  margin-top: 8px;
-  font-size: 0.82rem;
+.promo-terms-details {
+  margin-top: 10px;
+  font-size: 0.84rem;
   color: var(--muted);
   background: #fafaf9;
   padding: 8px 12px;
@@ -577,121 +727,30 @@ body {
   border-left: 3px solid var(--gold);
 }
 
-/* ==========================================================================
-   3. SEKSI SOROTAN "MENU ANDALAN & PAKET ACARA"
-   ========================================================================== */
-.featured-section {
-  margin-bottom: 18px;
-}
-
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 640px) {
-  .featured-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 6px;
-    gap: 12px;
-  }
-  .featured-card {
-    flex: 0 0 84%;
-    scroll-snap-align: start;
-  }
-}
-
-.featured-card {
-  background: var(--card);
-  border: 1.5px solid #bbf7d0;
-  border-radius: 14px;
-  overflow: hidden;
-  display: flex;
-  align-items: stretch;
-  box-shadow: var(--shadow-sm);
-}
-
-.featured-img-wrap {
-  width: 118px;
-  flex-shrink: 0;
-  position: relative;
-  background: var(--green-light);
+.promo-terms-details summary {
   cursor: pointer;
-}
-
-.featured-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.featured-body {
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex: 1;
-}
-
-.featured-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 4px;
-}
-
-.badge-hot {
-  background: #dc2626;
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 99px;
-}
-
-.badge-save {
-  background: var(--gold-light);
-  color: #854d0e;
-  border: 1px solid var(--gold-border);
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 99px;
-}
-
-.featured-title {
-  font-size: 1rem;
   font-weight: 800;
   color: var(--green-dark);
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.promo-terms-list {
+  margin: 6px 0 2px 18px;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.promo-terms-list li {
   margin-bottom: 3px;
-  cursor: pointer;
 }
 
-.featured-desc {
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-bottom: 8px;
-  line-height: 1.35;
-}
-
-.featured-cta-btn {
-  align-self: flex-start;
-  background: var(--green-dark);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 7px 12px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.featured-cta-btn:hover {
-  background: var(--green-main);
+/* ==========================================================================
+   3. SEKSI PERBANDINGAN HARGA TOKO VS ONLINE
+   ========================================================================== */
+.featured-section {
+  margin-bottom: 16px;
 }
 
 /* ==========================================================================
@@ -701,17 +760,24 @@ body {
   position: sticky;
   top: 0;
   z-index: 45;
-  background: rgba(245, 245, 244, 0.96);
-  backdrop-filter: blur(8px);
-  padding: 10px 0;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border);
+  background: #f5f5f4;
+  padding: 10px 14px;
+  margin: 0 -14px 14px;
+  border-bottom: 1px solid #d6d3d1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+@media (min-width: 1148px) {
+  .sticky-nav-wrap {
+    margin: 0 0 14px;
+    padding: 10px 0;
+  }
 }
 
 .sticky-nav-inner {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 @media (min-width: 820px) {
@@ -739,11 +805,12 @@ body {
 
 .search-box input {
   width: 100%;
-  padding: 11px 38px 11px 38px;
+  min-height: 44px;
+  padding: 10px 44px 10px 38px;
   border-radius: 99px;
   border: 1.5px solid #cbd5e1;
   background: #fff;
-  font-size: 0.96rem;
+  font-size: 1rem;
   color: var(--text);
   outline: none;
   transition: border-color 0.2s;
@@ -756,14 +823,15 @@ body {
 
 .clear-search-btn {
   position: absolute;
-  right: 10px;
-  width: 26px;
-  height: 26px;
+  right: 4px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: none;
   background: #e7e5e4;
   color: var(--text);
-  font-weight: 700;
+  font-weight: 800;
+  font-size: 0.95rem;
   cursor: pointer;
 }
 
@@ -790,7 +858,7 @@ body {
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .filter-btn.active {
@@ -897,9 +965,9 @@ body {
   position: absolute;
   top: 8px;
   left: 8px;
-  background: rgba(20, 83, 45, 0.92);
+  background: rgba(20, 83, 45, 0.94);
   color: #fff;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 800;
   padding: 3px 9px;
   border-radius: 99px;
@@ -912,9 +980,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(0, 0, 0, 0.66);
+  background: rgba(0, 0, 0, 0.72);
   color: #fff;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 6px;
@@ -928,7 +996,7 @@ body {
 }
 
 .card-title {
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 800;
   color: var(--green-dark);
   margin-bottom: 4px;
@@ -937,10 +1005,10 @@ body {
 }
 
 .card-desc {
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   color: var(--muted);
   margin-bottom: 10px;
-  line-height: 1.38;
+  line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -956,7 +1024,7 @@ body {
 }
 
 .price-tag-toko {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--green-main);
   background: var(--green-soft);
@@ -974,17 +1042,17 @@ body {
   padding: 9px 10px;
   border-radius: 9px;
   font-weight: 800;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.22);
 }
 
 .add-btn-plus:hover {
-  background: var(--green-main);
+  background: var(--green-dark);
 }
 
 .card-stepper {
@@ -999,16 +1067,19 @@ body {
 }
 
 .step-btn {
-  width: 34px;
-  height: 32px;
+  min-width: 40px;
+  min-height: 40px;
   border-radius: 7px;
   border: none;
   background: var(--green-dark);
   color: #fff;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-weight: 800;
   cursor: pointer;
   line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .step-qty {
@@ -1037,7 +1108,7 @@ body {
   display: inline-block;
   background: var(--green-light);
   color: var(--green-dark);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 800;
   padding: 3px 10px;
   border-radius: 99px;
@@ -1065,20 +1136,23 @@ body {
 
 .cart-summary-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 10px;
   color: var(--green-dark);
 }
 
 .btn-reset-cart {
+  min-height: 40px;
   background: #fee2e2;
   color: #991b1b;
   border: 1px solid #fca5a5;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
   cursor: pointer;
 }
 
@@ -1092,22 +1166,55 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   background: #fff;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
   border: 1px solid #bbf7d0;
 }
 
 .cart-row-name {
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--text);
+  line-height: 1.35;
+}
+
+.cart-row-sub {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
 }
 
 .cart-row-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cart-row-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: none;
+  background: var(--green-dark);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-row-qty {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--green-dark);
 }
 
 .builder-grid {
@@ -1125,7 +1232,7 @@ body {
 .order-builder label {
   display: block;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   margin: 12px 0 5px;
   color: var(--green-dark);
 }
@@ -1134,15 +1241,22 @@ body {
   margin-top: 0;
 }
 
+.label-optional {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .order-builder input,
 .order-builder select,
 .order-builder textarea {
   width: 100%;
-  padding: 11px 12px;
+  min-height: 44px;
+  padding: 10px 12px;
   border: 1.5px solid #cbd5e1;
   border-radius: 10px;
   font-family: inherit;
-  font-size: 0.96rem;
+  font-size: 1rem;
   color: var(--text);
   background: #fff;
 }
@@ -1432,13 +1546,14 @@ body {
   top: 12px;
   right: 12px;
   z-index: 5;
-  background: rgba(0, 0, 0, 0.72);
+  min-height: 42px;
+  background: rgba(0, 0, 0, 0.78);
   color: #fff;
   border: none;
-  padding: 7px 13px;
+  padding: 8px 14px;
   border-radius: 99px;
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   cursor: pointer;
 }
 
@@ -1505,7 +1620,8 @@ body {
   border: 1px solid #bbf7d0;
   padding: 10px 12px;
   border-radius: 10px;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.48;
   color: var(--green-dark);
   margin-bottom: 16px;
 }
@@ -1526,13 +1642,13 @@ body {
 }
 
 .qty-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   border: none;
   background: var(--green-dark);
   color: #fff;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 800;
   cursor: pointer;
 }
@@ -1546,10 +1662,11 @@ body {
 
 .btn-modal-add {
   flex: 1;
+  min-height: 46px;
   background: var(--green-bright);
   color: #fff;
   border: none;
-  padding: 13px 16px;
+  padding: 12px 16px;
   border-radius: 10px;
   font-weight: 800;
   font-size: 0.96rem;
@@ -1569,7 +1686,7 @@ body {
   align-items: flex-start;
   gap: 14px;
   margin-bottom: 14px;
-  padding-right: 48px;
+  padding-right: 92px;
 }
 
 .halal-modal-logo {
@@ -1664,17 +1781,44 @@ body {
 }
 
 .btn-halal-close {
+  min-height: 46px;
   background: #e7e5e4;
   color: var(--text);
   border: none;
-  padding: 13px 18px;
+  padding: 12px 18px;
   border-radius: 10px;
   font-weight: 800;
   font-size: 0.95rem;
   cursor: pointer;
 }
 
-/* STICKY BOTTOM CART BAR */
+/* TOMBOL KEMBALI KE MENU */
+.btn-back-to-menu {
+  position: fixed;
+  left: 14px;
+  bottom: 18px;
+  z-index: 58;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 99px;
+  background: #ffffff;
+  color: var(--green-dark);
+  border: 2px solid var(--green-dark);
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+body.has-sticky-cart .btn-back-to-menu {
+  bottom: 112px;
+}
+
+.btn-back-to-menu[hidden] {
+  display: none !important;
+}
+
+/* STICKY BOTTOM CART BAR + PROGRESS PROMO */
 .sticky-cart-bar {
   position: fixed;
   bottom: 0;
@@ -1684,37 +1828,74 @@ body {
   background: var(--green-dark);
   color: #fff;
   border-top: 3px solid var(--gold);
-  padding: 10px 0;
-  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.22);
+  padding: 6px 0 9px;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.24);
 }
 
 .sticky-cart-bar[hidden] {
   display: none !important;
 }
 
+.sticky-promo-strip {
+  max-width: 1120px;
+  margin: 0 auto 6px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sticky-promo-track {
+  width: 72px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sticky-promo-fill {
+  height: 100%;
+  background: #facc15;
+  border-radius: 99px;
+  transition: width 0.2s ease;
+}
+
+.sticky-promo-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fef08a;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .sticky-cart-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .sticky-cart-info {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   min-width: 0;
+  flex: 1;
 }
 
 .cart-badge-pill {
-  background: var(--gold);
-  color: #fff;
+  background: #fef08a;
+  color: #1c1917;
   font-weight: 900;
-  font-size: 0.85rem;
-  padding: 6px 11px;
+  font-size: 0.82rem;
+  padding: 5px 10px;
   border-radius: 99px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .cart-text-wrap {
@@ -1724,14 +1905,14 @@ body {
 }
 
 .cart-text-wrap strong {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .cart-sub-hint {
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   color: #dcfce7;
   white-space: nowrap;
   overflow: hidden;
@@ -1739,16 +1920,41 @@ body {
 }
 
 .btn-sticky-wa {
-  background: #22c55e;
+  min-height: 44px;
+  background: #15803d;
   color: #fff;
-  border: 2px solid #fff;
-  padding: 10px 15px;
+  border: 2px solid #fef08a;
+  padding: 9px 14px;
   border-radius: 10px;
   font-weight: 800;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.btn-sticky-wa:hover {
+  background: #166534;
+}
+
+.sticky-cta-mobile {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .sticky-cta-desktop {
+    display: none;
+  }
+  .sticky-cta-mobile {
+    display: inline;
+  }
+  .btn-sticky-wa {
+    padding: 9px 12px;
+    font-size: 0.86rem;
+  }
+  .sticky-promo-track {
+    width: 52px;
+  }
 }
 
 /* ==========================================================================
@@ -1782,15 +1988,15 @@ body {
 }
 
 .compare-name {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 800;
   color: var(--text);
   line-height: 1.25;
 }
 
 .compare-online {
-  font-size: 0.76rem;
-  color: #9ca3af;
+  font-size: 0.78rem;
+  color: #6b7280;
   text-decoration: line-through;
 }
 
@@ -1802,7 +2008,7 @@ body {
 }
 
 .compare-save {
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   font-weight: 800;
   color: #854d0e;
   background: var(--gold-light);
@@ -1824,7 +2030,7 @@ body {
     font-size: 1.18rem;
   }
   .compare-save {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
   }
 }
 
@@ -1906,6 +2112,7 @@ body {
 
 .stock-toggle-btn,
 .stock-refresh-btn {
+  min-height: 44px;
   padding: 8px 10px;
   border-radius: 9px;
   font-size: 0.82rem;
@@ -1915,7 +2122,7 @@ body {
   background: #fff;
   color: var(--text);
   text-align: center;
-  white-space: nowrap;
+  line-height: 1.25;
 }
 
 .stock-toggle-btn[aria-pressed="true"] {
@@ -1937,7 +2144,7 @@ body {
 
 /* Badges Stok & Harga Coret per Kartu */
 .inline-strike {
-  color: #9ca3af;
+  color: #6b7280;
 }
 
 .card-meta-row {
@@ -1951,7 +2158,7 @@ body {
 
 .stock-pill {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 800;
   padding: 2px 7px;
   border-radius: 99px;
@@ -1989,7 +2196,7 @@ body {
 }
 
 .card-unit-note {
-  font-size: 0.73rem;
+  font-size: 0.76rem;
   color: var(--muted);
   font-weight: 600;
 }
@@ -2015,8 +2222,8 @@ body {
 }
 
 .price-online-strike {
-  font-size: 0.8rem;
-  color: #9ca3af;
+  font-size: 0.82rem;
+  color: #6b7280;
   text-decoration: line-through;
 }
 
@@ -2026,15 +2233,36 @@ body {
   color: var(--green-main);
 }
 
+.price-tags-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
+}
+
 .price-save-tag {
   display: inline-block;
-  margin-top: 2px;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 800;
   color: #854d0e;
   background: var(--gold-light);
   padding: 1px 6px;
   border-radius: 5px;
+}
+
+.price-promo-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #14532d;
+  background: #dcfce7;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.price-promo-tag.is-nett {
+  color: #57534e;
+  background: #e7e5e4;
 }
 
 .price-po-text {
@@ -2342,11 +2570,12 @@ body {
 }
 
 .variant-chip {
-  padding: 6px 11px;
+  min-height: 40px;
+  padding: 7px 13px;
   border-radius: 99px;
   border: 1.5px solid var(--border);
   background: #fff;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -2371,7 +2600,23 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   font-size: 0.9rem;
+}
+
+.cart-total-row.is-muted {
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.cart-total-row.is-disc {
+  color: #166534;
+  font-weight: 700;
+}
+
+.cart-total-row.is-ongkir {
+  color: #0369a1;
+  font-weight: 700;
 }
 
 .cart-total-row.grand {
@@ -2381,15 +2626,75 @@ body {
   margin-top: 3px;
 }
 
+.cart-progress-box {
+  margin-top: 8px;
+  background: #ffffff;
+  border: 1.5px solid #86efac;
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+
+.cart-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--green-dark);
+  margin-bottom: 5px;
+  gap: 6px;
+}
+
+.cart-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #e7e5e4;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.cart-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #15803d 0%, #ca8a04 100%);
+  border-radius: 99px;
+  transition: width 0.25s ease;
+}
+
+.cart-progress-milestones {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.cart-progress-milestones .is-done {
+  color: #15803d;
+}
+
 .cart-saving-highlight {
-  margin-top: 4px;
+  margin-top: 6px;
   background: var(--gold-light);
   border: 1px solid #fde047;
-  color: #854d0e;
+  color: #713f12;
   border-radius: 8px;
-  padding: 6px 10px;
+  padding: 7px 10px;
   font-size: 0.84rem;
-  font-weight: 800;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cart-saving-highlight.is-info {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0c4a6e;
+}
+
+.cart-saving-highlight.is-ojol {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #78350f;
 }
 
 /* ==========================================================================
@@ -2413,7 +2718,7 @@ body {
   border: 2.5px solid #ca8a04;
   border-radius: 999px;
   padding: 13px 20px;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 800;
   line-height: 1.2;
   cursor: pointer;
@@ -2434,11 +2739,11 @@ body {
   display: none !important;
 }
 
-/* Otomatis naik saat sticky-cart-bar tampil agar tidak saling menutupi */
+/* Otomatis naik saat sticky-cart-bar (+ strip promo) tampil agar tidak saling menutupi */
 #sticky-cart-bar:not([hidden]) ~ #livechat-widget .livechat-fab,
 body.has-sticky-cart .livechat-fab,
 .livechat-fab.has-sticky-cart {
-  bottom: 86px;
+  bottom: 112px;
 }
 
 .livechat-fab-icon {
@@ -2494,22 +2799,22 @@ body.has-sticky-cart .livechat-fab,
 
 #sticky-cart-bar:not([hidden]) ~ #livechat-widget .livechat-panel,
 body.has-sticky-cart .livechat-panel {
-  bottom: 86px;
-  max-height: calc(100vh - 102px);
+  bottom: 112px;
+  max-height: calc(100vh - 126px);
 }
 
 @media (max-width: 640px) {
   .livechat-fab {
     right: 12px;
     bottom: 14px;
-    padding: 12px 18px;
-    font-size: 1rem;
+    padding: 11px 16px;
+    font-size: 0.96rem;
   }
 
   #sticky-cart-bar:not([hidden]) ~ #livechat-widget .livechat-fab,
   body.has-sticky-cart .livechat-fab,
   .livechat-fab.has-sticky-cart {
-    bottom: 84px;
+    bottom: 110px;
   }
 
   .livechat-panel,
@@ -2826,4 +3131,56 @@ body.has-sticky-cart .livechat-panel {
 
 .btn-livechat-wa:hover {
   background: #166534;
+}
+
+.livechat-typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #14532d;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #15803d;
+  animation: sintraDotPulse 1s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes sintraDotPulse {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1.1); }
+}
+
+.livechat-quick-replies {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.livechat-quick-replies::-webkit-scrollbar {
+  display: none;
+}
+
+.livechat-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: 38px;
 }

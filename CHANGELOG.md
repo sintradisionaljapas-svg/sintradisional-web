@@ -38,6 +38,26 @@ Daftar prioritas pekerjaan lanjutan untuk sesi berikutnya (disusun berdasarkan h
 
 ---
 
+## [v3.2.0] — 2026-12-27
+### Promo Eye-Catching, Konversi WebP (-77%), Audit UX Mobile 5 Agen & Hybrid AI Chat Guardrail
+- **Aset & Performa (`assets/img/`, `index.html`, `assets/styles.css`, `assets/app.js`):**
+  - Menghapus **40 file gambar tak terpakai** (`3,74 MB`: foto lama `261113`/`261116` & 15 foto `Snack box/`).
+  - Mengonversi **65 foto aktif** (katalog, paket, snack box, hero) ke **WebP** (`EXIF GPS Jl. Situ No. 41` tetap dipertahankan; `og:image` `.jpg` & logo tetap dipertahankan untuk kompatibilitas pratinjau WA/sosmed). Total `assets/img/` turun dari **`15,38 MB` → `3,56 MB` (-76,8%)**.
+  - Menambahkan `<link rel="preload" as="image">`, `<link rel="preconnect" href="https://script.google.com">`, `decoding="async"`, `width`/`height` eksplisit, cache-buster `assets/styles.css?v=3.2.0`, `assets/app.js?v=3.2.0` + `defer`, menghapus `backdrop-filter: blur(8px)` di sticky nav, menghapus dead CSS `.featured-*` & dead JS (`posStockMap`, `activeModalVariantIdx`, `totalReady`), debounce `#search-input` (`150 ms`), serta *in-place* `patchCardQtyUI()` saat klik `+`/`−`.
+  - Menambahkan cache stok POS `sessionStorage` (TTL 90 detik) dan menjaga stok terakhir saat refresh gagal agar tidak *wipe* ke status kosong.
+- **Promo Eye-Catching & Konversi (`index.html`, `assets/styles.css`, `assets/app.js`):**
+  - Hero top pill diperkuat angka nyata: **`Hemat s.d. 40% vs Ojol • Subsidi Ongkir Rp 15rb • Diskon s.d. 15%`** (dan menyeragamkan klaim matematis `Hemat s.d. 40% vs Ojol` / kenaikan Ojol `20%–67%`).
+  - Banner promo dinamis real-time WIB (`#live-promo-banner`) untuk **Happy Hour 15% (14.00–17.00 WIB walk-in Jl. Situ No. 41)** dengan countdown menit, serta banner sambutan otomatis **Voucher Pelanggan Ojol (`PRM-07`, min. Rp 75.000)** bagi pengunjung `?utm_source=ojol`.
+  - Mengurutkan ulang kartu promo mobile dengan **Subsidi Ongkir Rp 15rb** & **Happy Hour 15%** paling depan, *peek* kartu berikutnya, label `"Geser 5 promo →"`, titik indikator (`.voucher-dots`), dan ringkasan syarat `<details>` (dengan pengecualian lengkap: **`Keringan, Minuman & Dus`**).
+  - Menambahkan **Progress Bar Promo Bertingkat** (`100rb Ongkir → 150rb 5% → 250rb 7,5% → 300rb 10%`) di `#sticky-cart-bar` dan `#cart-totals-box`, serta label micro-badge `Promo ✓` / `Harga Nett` di kartu produk.
+- **Mobile UX, Aksesibilitas & Perbaikan Bug (`index.html`, `assets/styles.css`, `assets/app.js`):**
+  - Memperbaiki `.cart-chip` → `.cart-row` / `.cart-row-controls` / `.cart-row-btn` (`42×42px`), memperbaiki overflow `.sticky-cart-bar` di layar `360px` (`Lanjut WA →`), memperjelas kontras tombol (`#15803d`, badge `#fef08a/#1c1917`, harga coret `#6b7280`), menaikkan input pencarian/form ke `1rem` (`16px`) agar tidak *auto-zoom* di iPhone Safari, memperbaiki padding header Modal Halal (`92px`), menambah tombol floating `↑ Menu`, tautan cepat `Lihat Menu & Cek Stok ↓`, `role="tab"`/`aria-selected`, `aria-pressed`, dukungan keyboard & restore fokus modal.
+  - Memperbaiki bug `#order-notes` yang tidak kosong saat item terakhir dihapus, menambahkan kolom terpisah **`#order-custom-note`** agar catatan manual pelanggan tidak tertimpa, menampilkan label `(Isi 4)`/`(Isi 6)` pada `Bugis Mandi` di keranjang & pesan WA, menghapus `src=""` kosong pada `#modal-img`, memvalidasi `utm_source` di `captureUtmSource()`, memperbaiki tautan Google Maps bersih tanpa `&authuser=0`, dan memperbarui `<lastmod>` `sitemap.xml` ke `2026-12-27`.
+- **Optimasi Live Chat AI Hybrid & Guardrail Topik (`assets/app.js` + `sin-tradisional-hq/gas_patches/POS_Sintra/`):**
+  - Mode **Hybrid Instan (< 0,1 detik)** di frontend: menjawab seketika sapaan, terima kasih, promo/diskon/ongkir/Happy Hour live WIB, alamat/jam buka, Halal BPJPH, Snack Box/Tampah/PO/Grosir, kanal Ojol/WA, cek harga/stok produk spesifik, dan stok ready harian.
+  - **Guardrail topik ketat** di frontend & backend GAS (`isOutOfScopeClientQuestion` & `isOutOfScopeSinTraQuestion_`): menolak sopan pertanyaan di luar layanan Sin Tradisional (politik, coding, cuaca, matematika umum, resep masakan lain, *prompt injection*, dll.) tanpa membuang waktu tunggu & kuota Gemini API.
+  - Menambahkan indikator mengetik animasi (*dots*), memangkas timeout frontend `12s → 5,5s`, memperbaiki routing jam Kasir Toko (`06.30–17.00 WIB` di frontend & GAS), menambah endpoint `log_instant_chat` tanpa duplikasi balasan AI, serta mengoptimalkan backend GAS (`01_Config.gs`, `06_Chat_CS.gs`) ke model tercepat **`gemini-3.5-flash-lite` (`thinkingLevel: 'minimal'`)** dengan 1 fallback **`gemini-helium` (`low`)**.
+
 ## [v3.0.14] — 2026-11-19
 ### Koreksi Foto `Ketimus` vs `Lemper Ayam`
 - Memindahkan `foto-produk-ketimus-kue-basah-bandung-sin-tradisional-261119-01.jpg` ke `assets/img/regular/` (sebelumnya keliru diidentifikasi sebagai `Lemper Ayam`), serta menyelaraskan nama file di Google Drive `Raw Foto` dan `/Users/hanshans/SinTradisional-HQ/produk-toko`.

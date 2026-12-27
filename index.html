@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://sintradisional.com/">
   <link rel="icon" type="image/png" href="assets/img/logo-sin-tradisional.png">
   <meta property="og:title" content="Sin Tradisional Bandung — Kue Basah Tradisional Sejak 1978">
-  <meta property="og:description" content="Produsen kue basah tradisional 100% tanpa pengawet di Bandung sejak 1978. Hemat s.d. 40%–60% dengan Harga Toko &amp; WhatsApp Resmi di Jl. Situ No. 41, Bandung.">
+  <meta property="og:description" content="Produsen kue basah tradisional 100% tanpa pengawet di Bandung sejak 1978. Hemat s.d. 40% vs Ojol (+ Diskon s.d. 15% &amp; Subsidi Ongkir Rp 15.000) di Jl. Situ No. 41, Bandung.">
   <meta property="og:url" content="https://sintradisional.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
@@ -18,7 +18,9 @@
   <meta name="twitter:title" content="Sin Tradisional Bandung — Kue Basah, Snack Box &amp; Kue Tampah">
   <meta name="twitter:description" content="Pesan aneka kue basah, snack box kantor, dan kue tampah Bandung 100% tanpa pengawet. Harga asli toko lebih hemat via WhatsApp Resmi.">
   <meta name="twitter:image" content="https://sintradisional.com/assets/img/kombinasi-kue-basah-bandung-sin-tradisional-09.jpg">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="preload" as="image" href="assets/img/kombinasi-kue-basah-bandung-sin-tradisional-09.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="stylesheet" href="assets/styles.css?v=3.2.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,6 +39,7 @@
       "@type": "City",
       "name": "Bandung"
     },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=-6.9214986,107.5834971",
     "openingHours": "Mo-Su 06:30-17:00",
     "address": {
       "@type": "PostalAddress",
@@ -67,7 +70,7 @@
       }
     ],
     "sameAs": [
-      "https://www.google.com/search?q=Sin+Tradisional&stick=H4sIAAAAAAAA_-NgU1I1qDBKNbNINTcwMLA0TzRKTUqyMqgwMzVJNjYwS0w2TrUwN0lLWsTKH5yZpxBSlJiSWZyZn5eYAwDO9uHDOwAAAA&hl=id&mat=Cd2v8ZsnyfdsElcBzAmVZsWQ0N_YMec_c-jGOkxrwqcZR789Wa1fB-4lcBWQycarEmz299-D7OdVhg2b5hL9J6ET6DY_n6kqO-wEVt2wBfrgyYjJm6n0MhrOZ-O90B1g-zs&authuser=0&ved=1t:350944",
+      "https://www.google.com/maps/search/?api=1&query=-6.9214986,107.5834971",
       "https://gofood.co.id/bandung/restaurant/kue-basah-jajanan-pasar-sin-tradisional-situ-pagarsih-98e333df-ab1d-4175-8664-202dda8088ac",
       "https://r.grab.com/g/6-20240818_072101_bb5fce275d36cc16_MEXMPS-6-C6M1MFBTJ4BKJ2",
       "https://shopee.co.id/universal-link/now-food/shop/21756149?deep_and_deferred=1"
@@ -118,18 +121,23 @@
 <body>
 
   <!-- 1. HERO BANNER KULINER & KARTU IDENTITAS TOKO MENGAMBANG -->
-  <header class="hero-header">
+  <header class="hero-header" id="top">
     <div class="hero-banner">
       <img
-        src="assets/img/kombinasi-kue-basah-bandung-sin-tradisional-09.jpg"
+        src="assets/img/kombinasi-kue-basah-bandung-sin-tradisional-09.webp"
         alt="Aneka Kue Basah &amp; Jajanan Pasar Sin Tradisional Bandung Sejak 1978"
         class="hero-banner-img"
+        width="1080"
+        height="720"
         fetchpriority="high"
-        onerror="this.onerror=null;this.src='assets/img/paket/foto-produk-tampah-kue-basah-bandung-sin-tradisional-261113-01.jpg';"
+        onerror="this.onerror=null;this.src='assets/img/paket/foto-produk-tampah-kue-basah-bandung-sin-tradisional-261113-01.webp';"
       >
       <div class="hero-overlay"></div>
       <div class="container hero-top-badge-wrap">
-        <span class="hero-top-pill">✨ Harga Asli Toko Lebih Murah • Cek Stok Toko Langsung Disini</span>
+        <a href="#promo-spesial" class="hero-top-pill">
+          <span class="hero-pill-fire" aria-hidden="true">🔥</span>
+          <span><strong>Hemat s.d. 40%</strong> vs Ojol • <strong>Subsidi Ongkir Rp 15rb</strong> • Diskon s.d. <strong>15%</strong></span>
+        </a>
       </div>
     </div>
 
@@ -140,6 +148,9 @@
             src="assets/img/logo-sin-tradisional.png"
             alt="Logo Resmi Sin Tradisional Bandung"
             class="store-logo"
+            width="82"
+            height="82"
+            decoding="async"
             onerror="this.style.display='none'"
           >
           <div class="store-badges">
@@ -157,6 +168,7 @@
                 alt="Logo Halal Indonesia Resmi BPJPH Sin Tradisional"
                 width="24"
                 height="30"
+                decoding="async"
                 class="halal-badge-img"
               >
               <span>Halal BPJPH</span>
@@ -170,13 +182,14 @@
           <p class="store-tagline">Produsen Kue Basah, Jajanan Pasar, Snack Box &amp; Kue Tampah Segar di Bandung</p>
           <div class="store-meta-list">
             <a
-              href="https://www.google.com/search?q=Sin+Tradisional&stick=H4sIAAAAAAAA_-NgU1I1qDBKNbNINTcwMLA0TzRKTUqyMqgwMzVJNjYwS0w2TrUwN0lLWsTKH5yZpxBSlJiSWZyZn5eYAwDO9uHDOwAAAA&hl=id&mat=Cd2v8ZsnyfdsElcBzAmVZsWQ0N_YMec_c-jGOkxrwqcZR789Wa1fB-4lcBWQycarEmz299-D7OdVhg2b5hL9J6ET6DY_n6kqO-wEVt2wBfrgyYjJm6n0MhrOZ-O90B1g-zs&authuser=0&ved=1t:350944"
+              href="https://www.google.com/maps/search/?api=1&query=-6.9214986,107.5834971"
               target="_blank"
               rel="noopener"
               class="store-meta-link"
             >
               📍 <strong>Jl. Situ No. 41, Bandung</strong> <span class="map-chip">Buka Maps ↗</span>
             </a>
+            <a href="#katalog" class="store-meta-jump">🍰 Lihat Menu &amp; Cek Stok ↓</a>
           </div>
         </div>
 
@@ -189,7 +202,7 @@
               class="wa-card-btn wa-kasir"
             >
               <div class="wa-btn-top">
-                <span class="wa-icon">💬</span>
+                <span class="wa-icon" aria-hidden="true">💬</span>
                 <div>
                   <span class="wa-title">WA Admin 2 • Kasir Toko</span>
                   <span class="wa-phone">0895-3300-12673</span>
@@ -205,18 +218,18 @@
               class="wa-card-btn wa-manager"
             >
               <div class="wa-btn-top">
-                <span class="wa-icon">📋</span>
+                <span class="wa-icon" aria-hidden="true">📋</span>
                 <div>
                   <span class="wa-title">WA Admin 1 • Manager PO</span>
                   <span class="wa-phone">0895-4122-28351</span>
                 </div>
               </div>
-              <span class="wa-sub-badge po">🍱 Khusus Pre-Order / Snack Box / Kue Tampah (Layanan Pesanan Besar &amp; H-1)</span>
+              <span class="wa-sub-badge po">🍱 Khusus PO / Snack Box / Tampah / Grosir B2B (Slow Respon • H-1)</span>
             </a>
           </div>
 
           <div class="ojol-bar">
-            <span class="ojol-label">Lebih hemat pesan langsung via Web/WA (Rp 4rb–20rb). Butuh kurir app online?</span>
+            <span class="ojol-label">Lebih hemat pesan langsung via Web/WA. Butuh kurir app online?</span>
             <div class="ojol-buttons">
               <a
                 href="https://gofood.co.id/bandung/restaurant/kue-basah-jajanan-pasar-sin-tradisional-situ-pagarsih-98e333df-ab1d-4175-8664-202dda8088ac"
@@ -245,36 +258,44 @@
 
   <main class="container main-content">
 
+    <!-- BANNER PROMO DINAMIS (Happy Hour 15% WIB & Voucher Pelanggan Ojol PRM-07) -->
+    <div id="live-promo-banner" class="live-promo-banner" role="region" aria-live="polite" hidden></div>
+
     <!-- 2. STRIP KARTU VOUCHER DISKON GESER HORIZONTAL (PROMO UNTUKMU) -->
-    <section class="promo-section" aria-label="Promo Spesial Harga Toko dan WhatsApp">
+    <section class="promo-section" id="promo-spesial" aria-label="Promo Spesial Harga Toko dan WhatsApp">
       <div class="section-title-row">
         <div>
-          <h2 class="section-heading">🎟️ Promo Spesial Harga Toko &amp; WhatsApp</h2>
-          <p class="section-sub">Otomatis berlaku untuk pesanan langsung (0% komisi aplikasi)</p>
+          <h2 class="section-heading">🔥 Promo Spesial Harga Toko &amp; WA</h2>
+          <p class="section-sub">Otomatis aktif di keranjang &amp; kasir (0% komisi aplikasi)</p>
         </div>
-        <span class="saving-pill">Hemat s.d. 40%–60%</span>
+        <span class="saving-pill">Hemat s.d. 40% vs Ojol</span>
       </div>
 
-      <div class="voucher-strip" role="list">
-        <article class="voucher-card" role="listitem">
+      <div class="voucher-scroll-hint" aria-hidden="true">
+        <span>👆 Promo paling hemat di depan</span>
+        <span class="voucher-swipe-label">Geser 5 promo →</span>
+      </div>
+
+      <div class="voucher-strip" id="voucher-strip" role="list">
+        <article class="voucher-card voucher-ongkir" role="listitem">
           <div class="voucher-left">
-            <span class="voucher-tag">TIER 1</span>
-            <strong class="voucher-pct">Diskon 5%</strong>
+            <span class="voucher-tag">PALING LARIS</span>
+            <strong class="voucher-pct">Ongkir Rp 15rb</strong>
           </div>
           <div class="voucher-right">
-            <h3>Belanja &ge; Rp 150.000</h3>
-            <p>Potongan langsung pembelian Toko &amp; WA Resmi</p>
+            <h3>Subsidi Ongkir Otomatis</h3>
+            <p>Min. kue basah Rp 100.000 via Toko, Web &amp; WA (kumulatif dgn diskon!)</p>
           </div>
         </article>
 
-        <article class="voucher-card" role="listitem">
+        <article class="voucher-card voucher-happy" id="voucher-happy-card" role="listitem">
           <div class="voucher-left">
-            <span class="voucher-tag">TIER 2</span>
-            <strong class="voucher-pct">Diskon 7,5%</strong>
+            <span class="voucher-tag" id="voucher-happy-tag">SORE HARI</span>
+            <strong class="voucher-pct">Happy Hour 15%</strong>
           </div>
           <div class="voucher-right">
-            <h3>Belanja &ge; Rp 250.000</h3>
-            <p>Cocok untuk rapat kantor, arisan &amp; pengajian</p>
+            <h3>Pukul 14.00 – 17.00 WIB</h3>
+            <p>Khusus walk-in langsung di Toko Jl. Situ No. 41 (+ subsidi ongkir)</p>
           </div>
         </article>
 
@@ -289,32 +310,45 @@
           </div>
         </article>
 
-        <article class="voucher-card voucher-happy" role="listitem">
+        <article class="voucher-card" role="listitem">
           <div class="voucher-left">
-            <span class="voucher-tag">SORE HARI</span>
-            <strong class="voucher-pct">Happy Hour 15%</strong>
+            <span class="voucher-tag">TIER 2</span>
+            <strong class="voucher-pct">Diskon 7,5%</strong>
           </div>
           <div class="voucher-right">
-            <h3>Pukul 14.00 – 17.00 WIB</h3>
-            <p>Khusus pembelian walk-in langsung di Toko Jl. Situ 41</p>
+            <h3>Belanja &ge; Rp 250.000</h3>
+            <p>Cocok untuk rapat kantor, arisan &amp; pengajian</p>
           </div>
         </article>
 
-        <article class="voucher-card voucher-ongkir" role="listitem">
+        <article class="voucher-card" role="listitem">
           <div class="voucher-left">
-            <span class="voucher-tag">POTONGAN KASIR</span>
-            <strong class="voucher-pct">Subsidi Ongkir</strong>
+            <span class="voucher-tag">TIER 1</span>
+            <strong class="voucher-pct">Diskon 5%</strong>
           </div>
           <div class="voucher-right">
-            <h3>Rp 15.000</h3>
-            <p>Min. kue basah Rp 100.000 via Toko, Website &amp; WA (termasuk ambil di toko)</p>
+            <h3>Belanja &ge; Rp 150.000</h3>
+            <p>Potongan langsung pembelian Toko &amp; WA Resmi</p>
           </div>
         </article>
       </div>
 
-      <p class="promo-terms">
-        *Diskon bertingkat 5%–10% &amp; Subsidi Ongkir Rp 15.000 (min. Rp 100.000) berlaku khusus pembelian langsung di Toko Jl. Situ No. 41, Website &amp; WhatsApp Resmi untuk kategori <strong>Regular, Spesial, dan Kue</strong> (tidak berlaku untuk Keringan &amp; Minuman), otomatis dipotong di aplikasi kasir termasuk saat datang langsung ke toko. Happy Hour 15% (14.00–17.00 WIB) khusus walk-in langsung di Toko.
-      </p>
+      <div class="voucher-dots" id="voucher-dots" aria-hidden="true">
+        <span class="vdot active"></span>
+        <span class="vdot"></span>
+        <span class="vdot"></span>
+        <span class="vdot"></span>
+        <span class="vdot"></span>
+      </div>
+
+      <details class="promo-terms-details">
+        <summary>Syarat &amp; Ketentuan Promo (Ringkas)</summary>
+        <ul class="promo-terms-list">
+          <li>Berlaku khusus pembelian langsung di <strong>Toko Jl. Situ No. 41, Website &amp; WhatsApp Resmi</strong>.</li>
+          <li>Hanya berlaku untuk kategori kue basah <strong>Regular, Spesial, dan Kue</strong> (tidak berlaku untuk <strong>Keringan, Minuman &amp; Dus</strong>).</li>
+          <li><strong>Subsidi Ongkir Rp 15.000</strong> (min. Rp 100.000) kumulatif dengan diskon bertingkat maupun <strong>Happy Hour 15%</strong> (14.00–17.00 WIB walk-in toko).</li>
+        </ul>
+      </details>
     </section>
 
     <!-- 3. SEKSI SOROTAN "KENAPA HARGA TOKO JAUH LEBIH HEMAT & MENU ANDALAN" -->
@@ -322,7 +356,7 @@
       <div class="section-title-row">
         <div>
           <h2 class="section-heading">🏷️ Lebih Hemat Beli Langsung Harga Toko</h2>
-          <p class="section-sub">Harga di GoFood/GrabFood/ShopeeFood naik 25%–66% untuk komisi aplikasi. Pesan langsung dapat <strong>Harga Asli Toko</strong>!</p>
+          <p class="section-sub">Harga di GoFood/GrabFood/ShopeeFood naik 20%–67% untuk komisi aplikasi. Pesan langsung dapat <strong>Harga Asli Toko</strong>!</p>
         </div>
         <span class="saving-pill">0% Komisi Aplikasi</span>
       </div>
@@ -367,12 +401,12 @@
         </div>
 
         <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter Kategori Kue">
-          <button type="button" class="filter-btn active" data-filter="all">Semua Menu Toko</button>
-          <button type="button" class="filter-btn" data-filter="regular">Regular</button>
-          <button type="button" class="filter-btn" data-filter="spesial">Spesial</button>
-          <button type="button" class="filter-btn" data-filter="kue">Kue &amp; Gurih</button>
-          <button type="button" class="filter-btn" data-filter="keringan">Keringan</button>
-          <button type="button" class="filter-btn" data-filter="paket">Tampah &amp; Tray (PO)</button>
+          <button type="button" role="tab" aria-selected="true" class="filter-btn active" data-filter="all">Semua Menu</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="regular">Regular</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="spesial">Spesial</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="kue">Kue &amp; Gurih</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="keringan">Keringan</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="paket">Tampah &amp; Tray (PO)</button>
         </div>
       </div>
     </div>
@@ -474,9 +508,16 @@
           <label for="order-notes">Rincian Kue &amp; Jumlah Pesanan</label>
           <textarea
             id="order-notes"
-            rows="5"
+            rows="4"
             placeholder="Ketuk tombol '+ Pesan' pada kartu kue di atas, atau ketik langsung rincian pesanan Anda di sini..."
           ></textarea>
+
+          <label for="order-custom-note">Catatan Tambahan <span class="label-optional">(Opsional — tidak tertimpa saat ubah jumlah kue)</span></label>
+          <input
+            type="text"
+            id="order-custom-note"
+            placeholder="Contoh: Ambil pukul 08.00 / Pisah bungkus / Tanpa cabe"
+          >
         </div>
 
         <div class="builder-actions">
@@ -570,7 +611,7 @@
       <p>📍 Jl. Situ No. 41, Bandung, Jawa Barat • Buka Setiap Hari 06.30 – 17.00 WIB</p>
       <p class="footer-wa">
         WA Kasir Toko (Fast Respon): <a href="https://wa.me/62895330012673">0895-3300-12673</a> •
-        WA Manager (PO/Snack Box/Tampah): <a href="https://wa.me/62895412228351">0895-4122-28351</a>
+        WA Manager PO (Slow Respon): <a href="https://wa.me/62895412228351">0895-4122-28351</a>
       </p>
     </div>
   </footer>
@@ -580,7 +621,7 @@
     <div class="modal-dialog">
       <button type="button" class="modal-close-btn" onclick="closeProductModal()" aria-label="Tutup detail produk">✕ Tutup</button>
       <div class="modal-img-wrap" id="modal-img-wrap">
-        <img id="modal-img" src="" alt="">
+        <img id="modal-img" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/img/kombinasi-kue-basah-bandung-sin-tradisional-09.webp';">
       </div>
       <div class="modal-body">
         <div class="modal-badges">
@@ -592,7 +633,7 @@
         <div id="modal-variants" class="modal-variants" hidden></div>
         <p id="modal-desc" class="modal-desc">Deskripsi kue tradisional.</p>
         <div class="modal-price-note" id="modal-price-note">
-          💡 <strong>Keuntungan Pesan via Toko / WA:</strong> Mendapatkan Harga Asli Toko (jauh lebih murah dibanding harga aplikasi online) plus diskon bertingkat 5%–10% &amp; Subsidi Ongkir Rp 15.000 (min. Rp 100.000) khusus kategori Regular, Spesial &amp; Kue (dan Happy Hour 15% walk-in 14.00–17.00 WIB).
+          💡 <strong>Keuntungan Pesan via Toko / WA:</strong> Mendapatkan Harga Asli Toko (hemat s.d. 40% vs Ojol) plus diskon bertingkat 5%–10% &amp; Subsidi Ongkir Rp 15.000 (min. Rp 100.000) khusus kategori Regular, Spesial &amp; Kue (tidak termasuk Keringan, Minuman &amp; Dus), serta Happy Hour 15% walk-in 14.00–17.00 WIB.
         </div>
         <div class="modal-actions">
           <div class="modal-qty-control">
@@ -619,6 +660,8 @@
             alt="Logo Halal Indonesia BPJPH"
             width="64"
             height="79"
+            loading="lazy"
+            decoding="async"
             class="halal-modal-logo"
           >
           <div>
@@ -662,19 +705,44 @@
     </div>
   </div>
 
-  <!-- STICKY BOTTOM CART BAR (MELAYANG DI BAWAH LAYAR) -->
+  <!-- TOMBOL KEMBALI KE MENU / ATAS -->
+  <button
+    type="button"
+    id="btn-back-to-menu"
+    class="btn-back-to-menu"
+    onclick="scrollToCatalogTop()"
+    aria-label="Kembali ke atas daftar menu"
+    hidden
+  >
+    ↑ Menu
+  </button>
+
+  <!-- STICKY BOTTOM CART BAR (MELAYANG DI BAWAH LAYAR + PROGRESS PROMO) -->
   <div id="sticky-cart-bar" class="sticky-cart-bar" hidden>
+    <div class="sticky-promo-strip" id="sticky-promo-strip">
+      <div class="sticky-promo-track" aria-hidden="true">
+        <div class="sticky-promo-fill" id="sticky-promo-fill" style="width:0%"></div>
+      </div>
+      <span class="sticky-promo-text" id="sticky-promo-text"></span>
+    </div>
     <div class="container sticky-cart-inner">
-      <div class="sticky-cart-info" onclick="scrollToOrderForm()">
-        <span class="cart-badge-pill" id="sticky-cart-badge">0 Item</span>
+      <div
+        class="sticky-cart-info"
+        role="button"
+        tabindex="0"
+        onclick="scrollToOrderForm()"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();scrollToOrderForm();}"
+      >
+        <span class="cart-badge-pill" id="sticky-cart-badge">0 pcs</span>
         <div class="cart-text-wrap">
           <strong id="sticky-cart-title">0 Jenis Kue Dipilih</strong>
-          <span class="cart-sub-hint">Ketuk untuk cek rincian &amp; pilih WA Kasir / Manager</span>
+          <span class="cart-sub-hint">Ketuk untuk cek rincian &amp; kirim WA</span>
         </div>
       </div>
       <div class="sticky-cart-btns">
         <button type="button" class="btn-sticky-wa" onclick="scrollToOrderForm()">
-          Pesan via WhatsApp (Harga Toko) →
+          <span class="sticky-cta-desktop">Pesan via WhatsApp →</span>
+          <span class="sticky-cta-mobile">Lanjut WA →</span>
         </button>
       </div>
     </div>
@@ -710,11 +778,14 @@
               src="assets/img/logo-sin-tradisional.png"
               alt="Logo Sin Tradisional"
               class="livechat-logo"
+              width="42"
+              height="42"
+              decoding="async"
               onerror="this.style.display='none'"
             >
             <div>
               <h3 id="livechat-header-title" class="livechat-title">Tanya Sin Tradisional</h3>
-              <p class="livechat-subtitle">Jl. Situ No. 41, Bandung • Harga Asli Toko</p>
+              <p class="livechat-subtitle">Khusus menu, stok, promo &amp; pesanan kami</p>
             </div>
           </div>
           <button
@@ -729,7 +800,7 @@
         </div>
         <div class="livechat-status-row">
           <span id="livechat-status-badge" class="livechat-status-badge mode-ai">
-            🤖 Asisten AI Sin Tradisional
+            ⚡ Asisten Cepat Sin Tradisional
           </span>
         </div>
       </header>
@@ -748,16 +819,19 @@
 
       <div id="livechat-quick-replies" class="livechat-quick-replies" aria-label="Pertanyaan Cepat">
         <button type="button" class="livechat-chip" onclick="sendLiveChatQuickReply('Stok kue hari ini?')">
-          Stok kue hari ini?
+          Stok hari ini?
         </button>
-        <button type="button" class="livechat-chip" onclick="sendLiveChatQuickReply('Cara Pre-Order (PO)')">
-          Cara Pre-Order (PO)
+        <button type="button" class="livechat-chip" onclick="sendLiveChatQuickReply('Info promo & diskon toko')">
+          Promo &amp; Diskon
         </button>
-        <button type="button" class="livechat-chip" onclick="sendLiveChatQuickReply('Rekomendasi Snack Box')">
-          Rekomendasi Snack Box
+        <button type="button" class="livechat-chip" onclick="sendLiveChatQuickReply('Cara Pre-Order Snack Box & Tampah')">
+          Snack Box / PO
         </button>
-        <button type="button" class="livechat-chip" onclick="sendLiveChatQuickReply('Info diskon toko')">
-          Info diskon toko
+        <button type="button" class="livechat-chip" onclick="sendLiveChatQuickReply('Jam buka & alamat toko?')">
+          Alamat &amp; Jam Buka
+        </button>
+        <button type="button" class="livechat-chip" onclick="sendLiveChatQuickReply('Apakah sudah Halal BPJPH?')">
+          Info Halal
         </button>
       </div>
 
@@ -766,8 +840,8 @@
           type="text"
           id="livechat-input"
           class="livechat-input"
-          placeholder="Ketik pertanyaan Ibu/Bapak di sini..."
-          aria-label="Tulis pesan chat"
+          placeholder="Tanya menu, stok, atau promo..."
+          aria-label="Tulis pesan chat seputar Sin Tradisional"
           autocomplete="off"
         >
         <button type="submit" id="livechat-send-btn" class="livechat-send-btn">
@@ -788,6 +862,6 @@
     </section>
   </div>
 
-  <script src="assets/app.js?v=3.1.1"></script>
+  <script src="assets/app.js?v=3.2.0" defer></script>
 </body>
 </html>
