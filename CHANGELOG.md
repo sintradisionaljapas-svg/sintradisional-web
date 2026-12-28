@@ -38,6 +38,12 @@ Daftar prioritas pekerjaan lanjutan untuk sesi berikutnya (disusun berdasarkan h
 
 ---
 
+## [v3.2.3] — 2026-12-28
+### Penyeragaman Istilah Kemasan Produk (`mika` → `box`)
+- Mengubah seluruh 14 penyebutan kemasan `mika` menjadi `box` pada data produk di `assets/app.js` (11 field `unit` dan 3 `desc`: `Putri Noong`, `Putu Mayang`, `Serabi Kinca`, `Kelepon`, `Ongol-Ongol`, `Ketimus`, `Dadar Gulung`, `Risoles Ragout`, `Soes Mini`, `Mochi Pandan Kacang`, dan `Siomay Goreng`).
+- Kata kunci `mika` tetap dipertahankan pada filter domain Live Chat (`inDomainRx`) agar pelanggan yang mengetik `"mika"` tetap dikenali.
+- Menaikkan cache-buster `assets/app.js?v=3.2.3`.
+
 ## [v3.2.2] — 2026-12-28
 ### Perbaikan Temuan Live QA Browser (Deduplikasi Chat AI & Label Swipe Mobile)
 - **Live Chat (`assets/app.js`):** Menambahkan deduplikasi pesan AI lokal (`INSTANT-` / `GUARDRAIL-`) di `mergeIncomingChatMessages()` saat polling server agar balasan instan tidak tampil dobel.
