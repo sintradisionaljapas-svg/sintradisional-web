@@ -38,6 +38,12 @@ Daftar prioritas pekerjaan lanjutan untuk sesi berikutnya (disusun berdasarkan h
 
 ---
 
+## [v3.2.2] — 2026-12-28
+### Perbaikan Temuan Live QA Browser (Deduplikasi Chat AI & Label Swipe Mobile)
+- **Live Chat (`assets/app.js`):** Menambahkan deduplikasi pesan AI lokal (`INSTANT-` / `GUARDRAIL-`) di `mergeIncomingChatMessages()` saat polling server agar balasan instan tidak tampil dobel.
+- **UI Mobile (`assets/styles.css`):** Menambahkan `white-space: nowrap; flex-shrink: 0;` pada `.voucher-swipe-label` agar teks `Geser 5 promo →` tidak turun ke 2 baris di layar `390px`.
+- Menaikkan cache-buster `assets/styles.css?v=3.2.2` dan `assets/app.js?v=3.2.2`.
+
 ## [v3.2.1] — 2026-12-28
 ### Promo Spotlight Langsung Terlihat di Layar Pertama HP (Above-the-Fold)
 - **Tata Letak Layar Pertama Mobile (`index.html`, `assets/styles.css`):**

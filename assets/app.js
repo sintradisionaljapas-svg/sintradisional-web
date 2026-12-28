@@ -2269,6 +2269,20 @@ function mergeIncomingChatMessages(rawList) {
       }
     }
 
+    // Jika pesan AI lokal instan/guardrail baru saja dicatat ke server, update msgId-nya agar tidak dobel saat polling
+    if (norm.sender === 'AI') {
+      const pendingAiLocal = liveChatMessages.find(function (m) {
+        const mid = String(m.msgId || '');
+        return m.sender === 'AI' && (mid.indexOf('INSTANT-') === 0 || mid.indexOf('GUARDRAIL-') === 0) && m.message === norm.message;
+      });
+      if (pendingAiLocal) {
+        pendingAiLocal.msgId = norm.msgId;
+        pendingAiLocal.timestamp = norm.timestamp || pendingAiLocal.timestamp;
+        changed = true;
+        return;
+      }
+    }
+
     liveChatMessages.push(norm);
     changed = true;
   });
