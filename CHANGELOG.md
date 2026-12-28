@@ -38,6 +38,17 @@ Daftar prioritas pekerjaan lanjutan untuk sesi berikutnya (disusun berdasarkan h
 
 ---
 
+## [v3.2.1] — 2026-12-28
+### Promo Spotlight Langsung Terlihat di Layar Pertama HP (Above-the-Fold)
+- **Tata Letak Layar Pertama Mobile (`index.html`, `assets/styles.css`):**
+  - Memadatkan tinggi `.hero-banner` di HP (`210px → 152px`), merapikan header `.store-card` (logo `56px`, judul + status buka sejajar, badge ringkas), serta menaruh tombol **`WA Kasir Toko`** & **`WA Manager PO`** berdampingan **2 kolom** agar tidak mendorong promo ke bawah layar.
+  - Menambahkan kotak **`.hero-promo-spotlight`** berbingkai hijau tua–emas langsung di layar pertama HP (*above-the-fold*, tanpa perlu scroll!) yang menampilkan 4 kartu angka besar:
+    1. **`Rp 15rb`** — Subsidi Ongkir (min. 100rb)
+    2. **`s.d. 10%`** — Diskon Toko (150rb–300rb)
+    3. **`15%`** — Happy Hour (14–17 WIB)
+    4. **`s.d. 40%`** — Lebih Hemat vs App Ojol
+  - Menaikkan cache-buster CSS ke `assets/styles.css?v=3.2.1`.
+
 ## [v3.2.0] — 2026-12-27
 ### Promo Eye-Catching, Konversi WebP (-77%), Audit UX Mobile 5 Agen & Hybrid AI Chat Guardrail
 - **Aset & Performa (`assets/img/`, `index.html`, `assets/styles.css`, `assets/app.js`):**

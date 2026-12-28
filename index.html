@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://sintradisional.com/assets/img/kombinasi-kue-basah-bandung-sin-tradisional-09.jpg">
   <link rel="preload" as="image" href="assets/img/kombinasi-kue-basah-bandung-sin-tradisional-09.webp" fetchpriority="high">
   <link rel="preconnect" href="https://script.google.com">
-  <link rel="stylesheet" href="assets/styles.css?v=3.2.0">
+  <link rel="stylesheet" href="assets/styles.css?v=3.2.1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -153,45 +153,74 @@
             decoding="async"
             onerror="this.style.display='none'"
           >
-          <div class="store-badges">
-            <span class="badge-heritage">🏅 Warisan Keluarga 1978 • 🌿 100% Tanpa Pengawet</span>
-            <button
-              type="button"
-              class="badge-halal-btn"
-              id="btn-halal-cert"
-              onclick="openHalalModal()"
-              aria-label="Lihat informasi Sertifikat Halal BPJPH resmi Sin Tradisional"
-              title="Lihat Informasi Sertifikat Halal Resmi BPJPH"
-            >
-              <img
-                src="assets/img/logo-halal-indonesia-sin-tradisional.jpg"
-                alt="Logo Halal Indonesia Resmi BPJPH Sin Tradisional"
-                width="24"
-                height="30"
-                decoding="async"
-                class="halal-badge-img"
+          <div class="store-head-right">
+            <div class="store-title-line">
+              <h1 class="store-title">Sin Tradisional</h1>
+              <span class="badge-open" id="store-open-status">🟢 Buka (06.30–17.00)</span>
+            </div>
+            <div class="store-badges">
+              <span class="badge-heritage">🏅 Sejak 1978 • Tanpa Pengawet</span>
+              <button
+                type="button"
+                class="badge-halal-btn"
+                id="btn-halal-cert"
+                onclick="openHalalModal()"
+                aria-label="Lihat informasi Sertifikat Halal BPJPH resmi Sin Tradisional"
+                title="Lihat Informasi Sertifikat Halal Resmi BPJPH"
               >
-              <span>Halal BPJPH</span>
-            </button>
-            <span class="badge-open" id="store-open-status">🟢 Toko Buka (06.30–17.00 WIB)</span>
+                <img
+                  src="assets/img/logo-halal-indonesia-sin-tradisional.jpg"
+                  alt="Logo Halal Indonesia Resmi BPJPH Sin Tradisional"
+                  width="18"
+                  height="22"
+                  decoding="async"
+                  class="halal-badge-img"
+                >
+                <span>Halal BPJPH</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="store-info-full">
-          <h1 class="store-title">Sin Tradisional</h1>
-          <p class="store-tagline">Produsen Kue Basah, Jajanan Pasar, Snack Box &amp; Kue Tampah Segar di Bandung</p>
-          <div class="store-meta-list">
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=-6.9214986,107.5834971"
-              target="_blank"
-              rel="noopener"
-              class="store-meta-link"
-            >
-              📍 <strong>Jl. Situ No. 41, Bandung</strong> <span class="map-chip">Buka Maps ↗</span>
-            </a>
-            <a href="#katalog" class="store-meta-jump">🍰 Lihat Menu &amp; Cek Stok ↓</a>
-          </div>
+        <p class="store-tagline">Kue Basah, Jajanan Pasar, Snack Box &amp; Kue Tampah Segar Bandung</p>
+
+        <div class="store-meta-list">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=-6.9214986,107.5834971"
+            target="_blank"
+            rel="noopener"
+            class="store-meta-link"
+          >
+            📍 <strong>Jl. Situ No. 41</strong> <span class="map-chip">Maps ↗</span>
+          </a>
+          <a href="#katalog" class="store-meta-jump">🍰 Lihat Menu &amp; Stok ↓</a>
         </div>
+
+        <!-- EYE-CATCHING PROMO SPOTLIGHT (Langsung terlihat di layar pertama HP!) -->
+        <a href="#promo-spesial" class="hero-promo-spotlight" aria-label="Lihat detail 5 Promo Spesial Sin Tradisional">
+          <div class="hps-head">
+            <span class="hps-title">🎁 PROMO LANGSUNG TOKO &amp; WA</span>
+            <span class="hps-more">Detail →</span>
+          </div>
+          <div class="hps-grid">
+            <div class="hps-tile hps-ongkir">
+              <strong class="hps-big">Rp 15rb</strong>
+              <span class="hps-sub">Subsidi Ongkir<br>min. 100rb</span>
+            </div>
+            <div class="hps-tile hps-disc">
+              <strong class="hps-big">s.d. 10%</strong>
+              <span class="hps-sub">Diskon Toko<br>150rb–300rb</span>
+            </div>
+            <div class="hps-tile hps-hh">
+              <strong class="hps-big">15%</strong>
+              <span class="hps-sub">Happy Hour<br>14–17 WIB</span>
+            </div>
+            <div class="hps-tile hps-ojol">
+              <strong class="hps-big">s.d. 40%</strong>
+              <span class="hps-sub">Lebih Hemat<br>vs App Ojol</span>
+            </div>
+          </div>
+        </a>
 
         <div class="store-channels">
           <div class="wa-channel-grid">
@@ -204,11 +233,11 @@
               <div class="wa-btn-top">
                 <span class="wa-icon" aria-hidden="true">💬</span>
                 <div>
-                  <span class="wa-title">WA Admin 2 • Kasir Toko</span>
+                  <span class="wa-title">WA Kasir Toko</span>
                   <span class="wa-phone">0895-3300-12673</span>
                 </div>
               </div>
-              <span class="wa-sub-badge fast">⚡ Fast Respon (06.30–17.00 WIB) • Pesanan Harian</span>
+              <span class="wa-sub-badge fast">⚡ Fast Respon • Harian</span>
             </a>
 
             <a
@@ -220,35 +249,35 @@
               <div class="wa-btn-top">
                 <span class="wa-icon" aria-hidden="true">📋</span>
                 <div>
-                  <span class="wa-title">WA Admin 1 • Manager PO</span>
+                  <span class="wa-title">WA Manager PO</span>
                   <span class="wa-phone">0895-4122-28351</span>
                 </div>
               </div>
-              <span class="wa-sub-badge po">🍱 Khusus PO / Snack Box / Tampah / Grosir B2B (Slow Respon • H-1)</span>
+              <span class="wa-sub-badge po">🍱 PO / Snack Box (H-1)</span>
             </a>
           </div>
 
           <div class="ojol-bar">
-            <span class="ojol-label">Lebih hemat pesan langsung via Web/WA. Butuh kurir app online?</span>
+            <span class="ojol-label">Lebih hemat via Web/WA. Butuh app online?</span>
             <div class="ojol-buttons">
               <a
                 href="https://gofood.co.id/bandung/restaurant/kue-basah-jajanan-pasar-sin-tradisional-situ-pagarsih-98e333df-ab1d-4175-8664-202dda8088ac"
                 target="_blank"
                 rel="noopener"
                 class="btn-ojol btn-gofood"
-              ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> GoFood</a>
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> GoFood</a>
               <a
                 href="https://r.grab.com/g/6-20240818_072101_bb5fce275d36cc16_MEXMPS-6-C6M1MFBTJ4BKJ2"
                 target="_blank"
                 rel="noopener"
                 class="btn-ojol btn-grab"
-              ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> GrabFood</a>
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> GrabFood</a>
               <a
                 href="https://shopee.co.id/universal-link/now-food/shop/21756149?deep_and_deferred=1"
                 target="_blank"
                 rel="noopener"
                 class="btn-ojol btn-shopee"
-              ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> ShopeeFood</a>
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> ShopeeFood</a>
             </div>
           </div>
         </div>
