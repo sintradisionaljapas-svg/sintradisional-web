@@ -18,8 +18,10 @@ const WA_KASIR_PHONE = '62895330012673';
 const WA_MANAGER_PHONE = '62895412228351';
 
 const UTM_SOURCE_STORAGE_KEY = 'sintra_utm_source';
+const UTM_CONTENT_STORAGE_KEY = 'sintra_utm_content';
 const UTM_SOURCE_LABELS = {
   ojol: 'Kartu Sisipan Ojol',
+  flyer: 'Flyer Sisipan A6',
   toko: 'Stiker Kemasan Toko',
   gbp: 'Profil Google Maps'
 };
@@ -28,14 +30,22 @@ function captureUtmSource() {
   try {
     const search = (window.location && window.location.search) || '';
     let utm = '';
+    let content = '';
     if (typeof URLSearchParams !== 'undefined') {
-      utm = (new URLSearchParams(search).get('utm_source') || '').trim().toLowerCase();
+      const sp = new URLSearchParams(search);
+      utm = (sp.get('utm_source') || '').trim().toLowerCase();
+      content = (sp.get('utm_content') || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
     } else {
       const m = search.match(/[?&]utm_source=([^&]+)/i);
       utm = m ? decodeURIComponent(m[1]).trim().toLowerCase() : '';
+      const mc = search.match(/[?&]utm_content=([^&]+)/i);
+      content = mc ? decodeURIComponent(mc[1]).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '') : '';
     }
     if (utm && UTM_SOURCE_LABELS[utm]) {
       sessionStorage.setItem(UTM_SOURCE_STORAGE_KEY, utm);
+      if (content) {
+        sessionStorage.setItem(UTM_CONTENT_STORAGE_KEY, content);
+      }
     }
   } catch (e) {
     // Abaikan jika sessionStorage tidak tersedia
@@ -45,7 +55,10 @@ function captureUtmSource() {
 function getUtmSourceLabel() {
   try {
     const saved = (sessionStorage.getItem(UTM_SOURCE_STORAGE_KEY) || '').trim().toLowerCase();
-    return UTM_SOURCE_LABELS[saved] || '';
+    const base = UTM_SOURCE_LABELS[saved] || '';
+    if (!base) return '';
+    const variant = (sessionStorage.getItem(UTM_CONTENT_STORAGE_KEY) || '').trim();
+    return variant ? (base + ' [' + variant + ']') : base;
   } catch (e) {
     return '';
   }
@@ -904,7 +917,7 @@ function updateLivePromoBanner() {
   const clk = getWibClock();
   const isHappyHourLive = clk.mins >= 840 && clk.mins < 1020; // 14.00 - 16.59 WIB
   const isHappyHourSoon = clk.mins >= 720 && clk.mins < 840;  // 12.00 - 13.59 WIB
-  const isOjolVisitor = getUtmSourceLabel() === 'Kartu Sisipan Ojol';
+  const isOjolVisitor = getUtmSourceLabel().indexOf('Kartu Sisipan Ojol') === 0 || getUtmSourceLabel().indexOf('Flyer Sisipan A6') === 0;
 
   if (hhCard) {
     hhCard.classList.toggle('is-live-hh', isHappyHourLive);
