@@ -38,6 +38,14 @@ Daftar prioritas pekerjaan lanjutan untuk sesi berikutnya (disusun berdasarkan h
 
 ---
 
+## [v3.3.0] — 2027-01-01
+### Peluncuran Promo Spesial Januari 2027 (Konversi Ojol → Website, WA & Walk-in)
+- **Promo Pengait Harian Terbuka Publik (`index.html`, `assets/app.js`):**
+  - Menurunkan ambang Subsidi Ongkir Kirim Kurir (Web/WA) ke **Rp 75.000 (`Rp 10.000`)** dan **Rp 100.000 (`Rp 15.000 + Gratis 1 Kue Internal`)**, serta membuka **Bonus Walk-in / Ambil Sendiri Pagi–Siang** (**Gratis 1 Kue** mulai Rp 50.000 & **Gratis 2 Kue** mulai Rp 100.000, kumulatif dengan diskon 5%–10% mulai Rp 150.000).
+  - Menambahkan **2 Paket Bundling Eksklusif Web, WA & Toko** di urutan teratas katalog (`Paket Teh Pagi Keluarga 12 Kue Rp 55.000` hemat Rp 23.000 vs Ojol & `Paket Tamu & Kantor 18 Item Rp 92.000` hemat Rp 45.000 vs Ojol).
+  - Meng-upgrade **Kalkulator Hemat Keranjang (`calculateCartMetrics` & `syncCartUI`)** agar reaktif terhadap pilihan `#order-type` (*Kirim Instant Kurir* vs *Ambil Sendiri di Toko*) dan menghitung **Total Keuntungan Gabungan** (selisih harga menu + bebas biaya layanan app + subsidi ongkir + nilai bonus kue gratis).
+  - Menambahkan dukungan `?utm_source=gbp` (`Profil Google Maps`) dan memperbarui `<lastmod>` `sitemap.xml` ke `2027-01-01` serta cache-buster `assets/app.js?v=3.3.0`.
+
 ## [v3.2.3] — 2026-12-28
 ### Penyeragaman Istilah Kemasan Produk (`mika` → `box`)
 - Mengubah seluruh 14 penyebutan kemasan `mika` menjadi `box` pada data produk di `assets/app.js` (11 field `unit` dan 3 `desc`: `Putri Noong`, `Putu Mayang`, `Serabi Kinca`, `Kelepon`, `Ongol-Ongol`, `Ketimus`, `Dadar Gulung`, `Risoles Ragout`, `Soes Mini`, `Mochi Pandan Kacang`, dan `Siomay Goreng`).

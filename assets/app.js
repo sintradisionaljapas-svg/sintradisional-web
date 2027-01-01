@@ -20,7 +20,8 @@ const WA_MANAGER_PHONE = '62895412228351';
 const UTM_SOURCE_STORAGE_KEY = 'sintra_utm_source';
 const UTM_SOURCE_LABELS = {
   ojol: 'Kartu Sisipan Ojol',
-  toko: 'Stiker Kemasan Toko'
+  toko: 'Stiker Kemasan Toko',
+  gbp: 'Profil Google Maps'
 };
 
 function captureUtmSource() {
@@ -73,6 +74,40 @@ function decorateWaLinksWithUtm() {
 
 // Katalog visual harian & paket acara dari 4 folder aktif (regular, kue kue, Spesial, paket)
 const PRODUCTS = [
+  // ==================== PAKET BUNDLING EKSKLUSIF JANUARI (HANYA WEB, WA & TOKO) ====================
+  {
+    id: 'paket-jan-keluarga',
+    sku: null,
+    isBundleReady: true,
+    badgeLabel: '🔥 Paket Hemat Januari',
+    name: 'Paket Teh Pagi Keluarga (12 Kue)',
+    category: 'paket',
+    posCat: 'Regular',
+    unit: '12 Kue Basah Pilihan',
+    hargaToko: 55000,
+    hargaOnline: 78000,
+    img: 'assets/img/kombinasi-kue-basah-bandung-sin-tradisional-09.webp',
+    alt: 'Paket Teh Pagi Keluarga 12 Kue Basah Sin Tradisional Bandung Tanpa Pengawet',
+    desc: 'Eksklusif Web, WA & Toko (tidak dijual di aplikasi Ojol): 12 pcs kue basah segar pilihan (kombinasi Bugis, Nagasari, Talam Pandan, Talam Ubi, Talam Ebi & Lupis/Putu Mayang — bebas tulis request di catatan). Langsung hemat Rp 23.000 vs harga aplikasi!',
+    featured: true
+  },
+  {
+    id: 'paket-jan-tamu',
+    sku: null,
+    isBundleReady: true,
+    badgeLabel: '🎁 Paket Subsidi Ongkir',
+    name: 'Paket Tamu & Kantor Hemat (18 Item)',
+    category: 'paket',
+    posCat: 'Regular',
+    unit: '16 Kue Basah + 2 Risoles',
+    hargaToko: 92000,
+    hargaOnline: 137000,
+    img: 'assets/img/paket/foto-produk-tray-kue-basah-bandung-sin-tradisional-261113-01.webp',
+    alt: 'Paket Tamu dan Kantor 18 Kue Basah Sin Tradisional Bandung',
+    desc: 'Eksklusif Web, WA & Toko: 16 pcs kue basah favorit + 2 porsi Risoles Ragout gurih. Hemat Rp 45.000 vs aplikasi online dan langsung berhak Subsidi Ongkir Rp 10.000 (atau tambah Rp 8.000 lagi langsung Subsidi Ongkir Rp 15.000 + Gratis 1 Kue!).',
+    featured: true
+  },
+
   // ==================== KATEGORI REGULAR ====================
   {
     id: 'bugis',
@@ -687,12 +722,12 @@ const SNACKBOX_SHOWCASE = [
 ];
 
 const CATEGORY_LABELS = {
-  all: 'Semua Menu Harian & Paket Toko',
+  all: 'Semua Menu Harian & Paket Hemat Januari',
   regular: 'Jajanan Pasar Regular',
   spesial: 'Kue Cup Spesial',
   kue: 'Aneka Kue & Gorengan Gurih',
   keringan: 'Keringan Toples & Camilan Renyah',
-  paket: 'Paket Kue Tampah & Tray (Pre-Order)'
+  paket: 'Paket Hemat Eksklusif, Tampah & Tray'
 };
 
 const ELIGIBLE_DISCOUNT_CATS = new Set(['Regular', 'Spesial', 'Kue']);
@@ -758,6 +793,9 @@ function getEffectivePrices(item) {
 function getLiveStockInfo(item) {
   if (item.isPreOrder) {
     return { state: 'po', qty: null, label: 'Pre-Order' };
+  }
+  if (item.isBundleReady) {
+    return { state: 'ready', qty: 10, label: 'Eksklusif Web & WA' };
   }
   const hasCachedData = Object.keys(liveStockBySku).length > 0;
   if ((liveStockStatus !== 'live' && !hasCachedData) || !item.sku) {
@@ -882,8 +920,7 @@ function updateLivePromoBanner() {
     banner.innerHTML =
       '<div>' +
         '<strong>⚡ HAPPY HOUR 15% SEDANG BERLANGSUNG!</strong><br>' +
-        '<span>Sisa <strong>' + minsLeft + ' menit</strong> lagi — khusus walk-in Toko Jl. Situ No. 41 (+ Subsidi Ongkir Rp 15rb min. Rp 100rb)' +
-        (isOjolVisitor ? ' • Voucher Ojol PRM-07 juga aktif!' : '') + '</span>' +
+        '<span>Sisa <strong>' + minsLeft + ' menit</strong> lagi — diskon 15% tanpa min. belanja khusus walk-in Toko Jl. Situ No. 41 • Pesan kurir Web/WA dapat Subsidi Ongkir mulai Rp 75rb!</span>' +
       '</div>' +
       '<a href="#katalog" class="live-promo-cta">Pilih Kue Sekarang ↓</a>';
     return;
@@ -894,8 +931,8 @@ function updateLivePromoBanner() {
     banner.className = 'live-promo-banner is-ojol';
     banner.innerHTML =
       '<div>' +
-        '<strong>🎁 Khusus Pelanggan Kartu Ojol (PRM-07)</strong><br>' +
-        '<span>Belanja min. <strong>Rp 75.000</strong> via Web/WA Resmi dapat Gratis Ongkir / Bonus Kue + Harga Asli Toko!</span>' +
+        '<strong>🎁 Selamat Datang Pelanggan Kartu Sisipan! (Promo Januari Aktif)</strong><br>' +
+        '<span>Harga Asli Toko + <strong>Subsidi Ongkir Rp 10rb</strong> (mulai Rp 75rb) / <strong>Rp 15rb + Gratis 1 Kue</strong> (mulai Rp 100rb), atau <strong>Gratis 1–2 Kue</strong> bila ambil di Toko!</span>' +
       '</div>' +
       '<a href="#katalog" class="live-promo-cta">Klaim &amp; Pilih Kue ↓</a>';
     return;
@@ -907,14 +944,21 @@ function updateLivePromoBanner() {
     banner.className = 'live-promo-banner is-countdown';
     banner.innerHTML =
       '<div>' +
-        '<strong>⏰ Happy Hour 15% Segera Dimulai</strong><br>' +
-        '<span>Mulai <strong>' + minsToStart + ' menit</strong> lagi (pukul 14.00–17.00 WIB) khusus datang langsung ke Toko Jl. Situ No. 41.</span>' +
+        '<strong>⏰ Happy Hour 15% Walk-in Mulai ' + minsToStart + ' Menit Lagi (14.00–17.00 WIB)</strong><br>' +
+        '<span>Pesan sekarang via Web/WA langsung dapat <strong>Subsidi Ongkir mulai Rp 75rb</strong> atau <strong>Gratis 1–2 Kue Segar</strong> bila ambil di Toko!</span>' +
       '</div>' +
       '<a href="#promo-spesial" class="live-promo-cta">Lihat 5 Promo ↓</a>';
     return;
   }
 
-  banner.hidden = true;
+  banner.hidden = false;
+  banner.className = 'live-promo-banner is-ojol';
+  banner.innerHTML =
+    '<div>' +
+      '<strong>🎉 Promo Spesial Januari: Lebih Besar dari Aplikasi Online!</strong><br>' +
+      '<span>Kirim Kurir: <strong>Subsidi Ongkir Rp 10rb</strong> (min. 75rb) &amp; <strong>Rp 15rb + Gratis 1 Kue</strong> (min. 100rb) • Ambil/Walk-in Toko: <strong>Gratis 1–2 Kue Segar</strong> mulai Rp 50rb!</span>' +
+    '</div>' +
+    '<a href="#katalog" class="live-promo-cta">Pilih Menu ↓</a>';
 }
 
 // Render Status Stok POS Panel
@@ -1335,8 +1379,15 @@ function clearCart() {
   syncCartUI();
 }
 
+function isPickupOrderSelected() {
+  const sel = document.getElementById('order-type');
+  const val = sel ? String(sel.value || '') : '';
+  return val.indexOf('Ambil Sendiri') !== -1;
+}
+
 function calculateCartMetrics() {
   const entries = Object.entries(cart);
+  const isPickup = isPickupOrderSelected();
   let totalItems = 0;
   let subtotalToko = 0;
   let subtotalOnline = 0;
@@ -1366,26 +1417,52 @@ function calculateCartMetrics() {
     }
   });
 
-  // Aturan diskon bertingkat & subsidi ongkir POS_Sintra (hanya Regular, Spesial, Kue)
+  // Aturan Promo Spesial Januari 2027 (hanya Regular, Spesial, Kue)
   let discountPct = 0;
   if (eligibleSubtotal >= 300000) discountPct = 10;
   else if (eligibleSubtotal >= 250000) discountPct = 7.5;
   else if (eligibleSubtotal >= 150000) discountPct = 5;
 
   const discountAmount = Math.round((eligibleSubtotal * discountPct) / 100);
-  const shippingSubsidy = eligibleSubtotal >= 100000
-    ? Math.min(15000, Math.max(0, eligibleSubtotal - discountAmount))
-    : 0;
+
+  let shippingSubsidy = 0;
+  let bonusKueCount = 0;
+  if (!isPickup) {
+    // Jalur Kirim Instant Kurir (Web / WA Delivery)
+    if (eligibleSubtotal >= 100000) {
+      shippingSubsidy = Math.min(15000, Math.max(0, eligibleSubtotal - discountAmount));
+      if (eligibleSubtotal < 150000) {
+        bonusKueCount = 1;
+      }
+    } else if (eligibleSubtotal >= 75000) {
+      shippingSubsidy = Math.min(10000, Math.max(0, eligibleSubtotal - discountAmount));
+    }
+  } else {
+    // Jalur Walk-in / Ambil Sendiri di Toko Jl. Situ No. 41
+    if (eligibleSubtotal >= 100000) {
+      bonusKueCount = 2;
+    } else if (eligibleSubtotal >= 50000) {
+      bonusKueCount = 1;
+    }
+  }
+
+  const bonusKueOnlineValue = bonusKueCount * 6500;
+  const bonusKueTokoValue = bonusKueCount * 5000;
+  const estAppServiceFee = subtotalOnline > 0 ? 3500 : 0;
+
   const nonEligibleSubtotal = Math.max(0, subtotalToko - eligibleSubtotal);
   const grandTotal = (eligibleSubtotal - discountAmount - shippingSubsidy) + nonEligibleSubtotal;
-  const directOnlineSaving = Math.max(0, subtotalOnline - grandTotal);
+  const estTotalAppEquivalent = subtotalOnline + estAppServiceFee + bonusKueOnlineValue;
+  const directOnlineSaving = Math.max(0, estTotalAppEquivalent - grandTotal);
 
-  // Hitung progress menuju milestone promo berikutnya (100rb -> 150rb -> 250rb -> 300rb)
-  let nextPromoTarget = 100000;
-  let nextPromoLabel = 'Subsidi Ongkir Rp 15rb';
+  // Hitung progress menuju milestone promo berikutnya
+  let nextPromoTarget = isPickup ? 50000 : 75000;
+  let nextPromoLabel = isPickup ? 'Gratis 1 Kue Segar' : 'Subsidi Ongkir Rp 10rb';
   if (eligibleSubtotal >= 300000) {
     nextPromoTarget = 300000;
-    nextPromoLabel = 'Promo Maksimal (10% + Ongkir Rp 15rb) Aktif!';
+    nextPromoLabel = isPickup
+      ? 'Promo Maksimal (Diskon 10% + Gratis 2 Kue) Aktif!'
+      : 'Promo Maksimal (Diskon 10% + Ongkir Rp 15rb) Aktif!';
   } else if (eligibleSubtotal >= 250000) {
     nextPromoTarget = 300000;
     nextPromoLabel = 'Diskon 10%';
@@ -1394,24 +1471,36 @@ function calculateCartMetrics() {
     nextPromoLabel = 'Diskon 7,5%';
   } else if (eligibleSubtotal >= 100000) {
     nextPromoTarget = 150000;
-    nextPromoLabel = 'Diskon 5%';
+    nextPromoLabel = isPickup ? 'Diskon 5% (+ Gratis 2 Kue)' : 'Diskon 5% (+ Ongkir 15rb)';
+  } else if (!isPickup && eligibleSubtotal >= 75000) {
+    nextPromoTarget = 100000;
+    nextPromoLabel = 'Ongkir Rp 15rb + Gratis 1 Kue';
+  } else if (isPickup && eligibleSubtotal >= 50000) {
+    nextPromoTarget = 100000;
+    nextPromoLabel = 'Gratis 2 Kue Segar';
   }
   const missingForNext = Math.max(0, nextPromoTarget - eligibleSubtotal);
   const progressPct = Math.min(100, Math.round((eligibleSubtotal / 300000) * 100));
   const stickyShortHint = missingForNext === 0
-    ? '🎉 Maksimal! Diskon 10% + Subsidi Ongkir Rp 15rb aktif'
+    ? ('🎉 ' + nextPromoLabel)
     : 'Kurang ' + formatRp(missingForNext) + ' kue basah → ' + nextPromoLabel;
 
   return {
     entries: entries,
+    isPickup: isPickup,
     totalItems: totalItems,
     subtotalToko: subtotalToko,
     subtotalOnline: subtotalOnline,
+    estAppServiceFee: estAppServiceFee,
+    estTotalAppEquivalent: estTotalAppEquivalent,
     eligibleSubtotal: eligibleSubtotal,
     nonEligibleSubtotal: nonEligibleSubtotal,
     discountPct: discountPct,
     discountAmount: discountAmount,
     shippingSubsidy: shippingSubsidy,
+    bonusKueCount: bonusKueCount,
+    bonusKueTokoValue: bonusKueTokoValue,
+    bonusKueOnlineValue: bonusKueOnlineValue,
     grandTotal: grandTotal,
     directOnlineSaving: directOnlineSaving,
     hasCustomPo: hasCustomPo,
@@ -1514,8 +1603,15 @@ function syncCartUI() {
       if (m.shippingSubsidy > 0) {
         rowsHtml +=
           '<div class="cart-total-row is-ongkir">' +
-            '<span>Potongan Subsidi Ongkir (Min. 100rb)</span>' +
+            '<span>Potongan Subsidi Ongkir (' + (m.eligibleSubtotal >= 100000 ? 'Min. 100rb' : 'Promo Jan Min. 75rb') + ')</span>' +
             '<span>-' + formatRp(m.shippingSubsidy) + '</span>' +
+          '</div>';
+      }
+      if (m.bonusKueCount > 0) {
+        rowsHtml +=
+          '<div class="cart-total-row is-disc">' +
+            '<span>🎁 Bonus Gratis ' + m.bonusKueCount + ' Kue Segar Pilihan</span>' +
+            '<span>GRATIS (Senilai ' + formatRp(m.bonusKueOnlineValue) + ')</span>' +
           '</div>';
       }
       rowsHtml +=
@@ -1533,9 +1629,12 @@ function syncCartUI() {
           '</div>' +
           '<div class="cart-progress-track"><div class="cart-progress-fill" style="width:' + m.progressPct + '%"></div></div>' +
           '<div class="cart-progress-milestones">' +
-            '<span class="' + (m.eligibleSubtotal >= 100000 ? 'is-done' : '') + '">100rb Ongkir</span>' +
+            (m.isPickup
+              ? '<span class="' + (m.eligibleSubtotal >= 50000 ? 'is-done' : '') + '">50rb +1 Kue</span>' +
+                '<span class="' + (m.eligibleSubtotal >= 100000 ? 'is-done' : '') + '">100rb +2 Kue</span>'
+              : '<span class="' + (m.eligibleSubtotal >= 75000 ? 'is-done' : '') + '">75rb Ongkir 10rb</span>' +
+                '<span class="' + (m.eligibleSubtotal >= 100000 ? 'is-done' : '') + '">100rb Ongkir 15rb+Kue</span>') +
             '<span class="' + (m.eligibleSubtotal >= 150000 ? 'is-done' : '') + '">150rb (5%)</span>' +
-            '<span class="' + (m.eligibleSubtotal >= 250000 ? 'is-done' : '') + '">250rb (7,5%)</span>' +
             '<span class="' + (m.eligibleSubtotal >= 300000 ? 'is-done' : '') + '">300rb (10%)</span>' +
           '</div>' +
         '</div>';
@@ -1543,15 +1642,8 @@ function syncCartUI() {
       if (m.directOnlineSaving > 0) {
         rowsHtml +=
           '<div class="cart-saving-highlight">' +
-            '💰 Hemat <strong>' + formatRp(m.directOnlineSaving) + '</strong> vs App Online (' + formatRp(m.subtotalOnline) + '). Walk-in 14.00–17.00 WIB dapat Happy Hour 15%! (Non-promo: Keringan, Minuman &amp; Dus)' +
-          '</div>';
-      }
-      if (getUtmSourceLabel() === 'Kartu Sisipan Ojol') {
-        rowsHtml +=
-          '<div class="cart-saving-highlight is-ojol">' +
-            (m.subtotalToko >= 75000
-              ? '🎁 <strong>Promo Flyer Pelanggan Ojol (PRM-07):</strong> Memenuhi syarat Gratis Ongkir / Bonus Kue (min. Rp 75.000)!'
-              : '🎁 <strong>Promo Flyer Pelanggan Ojol (PRM-07):</strong> Tambah <strong>' + formatRp(75000 - m.subtotalToko) + '</strong> lagi untuk Gratis Ongkir / Bonus Kue.') +
+            '💰 <strong>Total Keuntungan Ibu/Bapak: Hemat ' + formatRp(m.directOnlineSaving) + '</strong> dibanding pesan di Aplikasi Online (estimasi menu + biaya layanan app ' + formatRp(m.estTotalAppEquivalent) + ', belum termasuk mahalnya ongkir aplikasi)!' +
+            (m.bonusKueCount > 0 ? '<br>✨ <em>Tulis pilihan ' + m.bonusKueCount + ' kue bonus (Bugis/Talam/Lupis/Bubur Lolos/Nagasari/Putu Mayang) di Catatan Tambahan.</em>' : '') +
           '</div>';
       }
     } else if (m.hasCustomPo) {
@@ -1581,12 +1673,12 @@ function syncCartUI() {
         lines.push('Diskon Kue Basah (' + m.discountPct + '%): -' + formatRp(m.discountAmount));
       }
       if (m.shippingSubsidy > 0) {
-        lines.push('Potongan Subsidi Ongkir (PRM-06, Min. 100rb Kue Basah): -' + formatRp(m.shippingSubsidy));
+        lines.push('Potongan Subsidi Ongkir Januari: -' + formatRp(m.shippingSubsidy));
       }
-      lines.push('Estimasi Total Bayar di Kasir: ' + formatRp(m.grandTotal));
-      if (getUtmSourceLabel() === 'Kartu Sisipan Ojol' && m.subtotalToko >= 75000) {
-        lines.push('Promo: Voucher Flyer Pelanggan Baru Ojol (PRM-07)');
+      if (m.bonusKueCount > 0) {
+        lines.push('Bonus Promo Januari: GRATIS ' + m.bonusKueCount + ' Kue Basah Internal Pilihan');
       }
+      lines.push('Estimasi Total Bayar di Kasir: ' + formatRp(m.grandTotal) + ' (Hemat ~' + formatRp(m.directOnlineSaving) + ' vs App Online)');
     }
     notesEl.value = lines.join('\n');
   }
@@ -1668,7 +1760,7 @@ function openProductModal(itemId) {
 
   if (modalNote) {
     modalNote.innerHTML =
-      '💡 <strong>Keuntungan Beli Langsung (Harga Toko):</strong> Hemat s.d. 40% vs Ojol + diskon bertingkat 5%–10% &amp; Subsidi Ongkir Rp 15.000 (min. Rp 100.000) khusus Regular, Spesial &amp; Kue (tidak termasuk Keringan, Minuman &amp; Dus) + Happy Hour 15% walk-in 14.00–17.00 WIB.';
+      '💡 <strong>Promo Spesial Januari (Web, WA &amp; Toko):</strong> Harga Asli Toko (hemat s.d. 40% vs Ojol) + <strong>Subsidi Ongkir Rp 10rb–15rb</strong> (mulai Rp 75rb kirim kurir) atau <strong>Gratis 1–2 Kue Segar</strong> (mulai Rp 50rb ambil/datang ke toko) + Diskon 5%–10% (&ge;150rb) &amp; Happy Hour 15% sore!';
   }
 
   if (qtyControls) qtyControls.hidden = false;
@@ -1879,6 +1971,13 @@ document.addEventListener('DOMContentLoaded', function () {
   renderExtraStoreItems();
   renderSnackboxShowcase();
   fetchLivePosStock();
+
+  const orderTypeEl = document.getElementById('order-type');
+  if (orderTypeEl) {
+    orderTypeEl.addEventListener('change', function () {
+      syncCartUI();
+    });
+  }
 
   // Refresh status toko & countdown Happy Hour tiap 60 detik
   setInterval(function () {
